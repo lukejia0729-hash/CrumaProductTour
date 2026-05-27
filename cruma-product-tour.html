@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>See how Cruma works for you</title>
+<meta name="description" content="3 quick questions. See exactly how Cruma would run the back-office work you didn't sign up for. Then claim a seat in the first cohort."/>
+<meta property="og:title" content="See how Cruma works for you"/>
+<meta property="og:description" content="3 questions. See what Cruma would run for you. Claim a seat."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f1e8;--bg2:#ebe7da;--bg3:#ffffff;
+  --ink:#0a0a0a;--ink2:#3a3a3a;--ink3:#6b6b6b;--ink4:#999;
+  --teal:#1d6e62;--teal2:#2a8577;--teal-bg:#dee9e5;
+  --red:#e85a3c;--blue:#4a7ccc;--purple:#7d6cc4;--green:#7ba84c;--amber:#c8a16a;
+  --border:rgba(10,10,10,0.1);--border2:rgba(10,10,10,0.18);
+  --radius:8px;--radius-lg:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.6;overflow-x:hidden}
+
+nav{padding:18px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(244,241,232,0.95);backdrop-filter:blur(12px);z-index:100}
+.logo{font-family:'Instrument Serif',serif;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-step{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink4)}
+.nav-dots{display:flex;gap:5px;margin-left:10px}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--bg2);transition:background 0.3s}
+.nav-dot.on{background:var(--teal)}
+
+.stage{max-width:760px;margin:0 auto;padding:70px 40px 80px;min-height:70vh}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp 0.45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* INTRO */
+.intro{text-align:center}
+.intro-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:28px}
+.intro-tag::before,.intro-tag::after{content:'';display:block;width:28px;height:1px;background:var(--ink4)}
+.intro h1{font-family:'Instrument Serif',serif;font-size:clamp(42px,7.5vw,76px);line-height:0.98;letter-spacing:-0.03em;margin-bottom:24px}
+.intro h1 em{font-style:italic;color:var(--teal)}
+.intro-sub{font-size:17px;color:var(--ink3);max-width:500px;margin:0 auto 40px;line-height:1.65}
+
+/* QUESTION */
+.q-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;text-align:center}
+.q-text{font-family:'Instrument Serif',serif;font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-0.025em;text-align:center;margin-bottom:40px}
+.opts{display:grid;gap:12px;max-width:560px;margin:0 auto}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:20px 22px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all 0.15s}
+.opt:hover{border-color:var(--teal);color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 20px rgba(29,110,98,0.08)}
+.opt-icon{width:40px;height:40px;border-radius:10px;background:var(--teal-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt-icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:2}
+.opt-arrow{margin-left:auto;color:var(--ink4);transition:transform 0.15s}
+.opt:hover .opt-arrow{transform:translateX(4px);color:var(--teal)}
+
+/* INTERSTITIAL (feature reveal) */
+.reveal{text-align:center}
+.reveal-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);padding:6px 16px;border-radius:20px;margin-bottom:22px}
+.reveal h2{font-family:'Instrument Serif',serif;font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-0.025em;margin-bottom:16px}
+.reveal h2 em{font-style:italic;color:var(--teal)}
+.reveal-sub{font-size:16px;color:var(--ink3);max-width:500px;margin:0 auto 36px;line-height:1.65}
+
+/* product mock card */
+.mock{max-width:480px;margin:0 auto 36px;text-align:left}
+.mock-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:0 8px 30px rgba(10,10,10,0.06)}
+.mock-head{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink4)}
+.mock-dot{width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:11px}
+.mock-tag{margin-left:auto;font-size:10px;font-weight:600;color:var(--teal);background:var(--teal-bg);padding:3px 9px;border-radius:12px}
+.mock-body{font-size:14px;color:var(--ink2);line-height:1.6}
+.mock-why{margin-top:12px;padding:12px 14px;background:var(--bg);border-radius:var(--radius);font-size:12.5px;color:var(--ink3);line-height:1.55;border-left:2px solid var(--teal)}
+.mock-why b{color:var(--teal);font-weight:600}
+.mock-actions{display:flex;gap:8px;margin-top:14px}
+.mock-btn{font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;border:1px solid var(--border2)}
+.mock-btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mock-btn.ghost{background:transparent;color:var(--ink3)}
+.mock-line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink2)}
+.mock-line:last-child{border-bottom:none}
+.mock-line .ml-tag{font-size:9px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:3px 8px;border-radius:10px;flex-shrink:0}
+.ml-auto{background:var(--teal-bg);color:var(--teal)}
+.ml-ask{background:#f5e4dc;color:var(--red)}
+.mock-line b{font-weight:600;color:var(--ink)}
+
+.reveal-cont{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;background:var(--ink);color:var(--bg);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;border:none;border-radius:50px;cursor:pointer;transition:all 0.2s}
+.reveal-cont:hover{background:var(--teal);transform:translateY(-2px)}
+.reveal-cont svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5}
+
+.start-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 38px;background:var(--ink);color:var(--bg);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;border:none;border-radius:50px;cursor:pointer;transition:all 0.2s}
+.start-btn:hover{background:var(--teal);transform:translateY(-2px)}
+.start-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5}
+.start-meta{margin-top:22px;font-size:12px;color:var(--ink4);display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.start-meta span{display:flex;align-items:center;gap:6px}
+.start-meta span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal)}
+
+/* FINAL — waitlist */
+.final{text-align:center}
+.final-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);padding:6px 16px;border-radius:20px;margin-bottom:24px}
+.final h2{font-family:'Instrument Serif',serif;font-size:clamp(34px,6vw,60px);line-height:1.02;letter-spacing:-0.03em;margin-bottom:18px}
+.final h2 em{font-style:italic;color:var(--teal)}
+.final-sub{font-size:16px;color:var(--ink3);max-width:500px;margin:0 auto 28px;line-height:1.7}
+.summary-strip{max-width:520px;margin:0 auto 32px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:8px}
+.summary-row{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:13px;color:var(--ink2);text-align:left}
+.summary-row:not(:last-child){border-bottom:1px solid var(--border)}
+.summary-check{width:22px;height:22px;border-radius:50%;background:var(--teal);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.summary-check svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3}
+.summary-row b{color:var(--ink);font-weight:600}
+.result-para{font-family:'Instrument Serif',serif;font-size:19px;line-height:1.7;color:var(--ink2);padding:24px 26px;text-align:left;font-style:italic}
+.result-para::first-letter{font-size:1px}
+.wl-form{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
+.wl-form input{width:100%;padding:15px 18px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);outline:none;transition:border-color 0.2s;text-align:center}
+.wl-form input::placeholder{color:var(--ink4)}
+.wl-form input:focus{border-color:var(--teal)}
+.wl-submit{padding:16px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.15s;margin-top:2px}
+.wl-submit:hover{background:var(--ink)}
+.wl-submit:disabled{opacity:0.35;cursor:default}
+.wl-note{font-size:12px;color:var(--ink4);margin-top:16px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.5}
+.wl-divider{display:flex;align-items:center;gap:16px;max-width:440px;margin:28px auto 24px;color:var(--ink4);font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+.wl-divider::before,.wl-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.book-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;background:transparent;color:var(--ink);border:1px solid var(--border2);border-radius:50px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.15s}
+.book-btn:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.book-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.wl-success{display:none;max-width:440px;margin:0 auto;text-align:center}
+.wl-success.show{display:block;animation:fadeUp 0.5s ease}
+.wl-success-icon{width:64px;height:64px;margin:0 auto 20px;background:var(--teal-bg);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wl-success-icon svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:2.5}
+.wl-success h3{font-family:'Instrument Serif',serif;font-size:32px;letter-spacing:-0.02em;margin-bottom:12px}
+.wl-success p{font-size:15px;color:var(--ink3);line-height:1.65;margin-bottom:24px}
+
+footer{border-top:1px solid var(--border);padding:26px 40px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink4)}
+footer a{color:var(--ink4);text-decoration:none}
+footer a:hover{color:var(--teal)}
+
+@media(max-width:560px){
+  nav{padding:14px 20px}
+  .stage{padding:48px 20px 60px}
+  .opt{padding:16px 18px;font-size:14px}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:20px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="https://www.cruma.ai" class="logo">Cruma</a>
+  <div class="nav-right">
+    <span class="nav-step" id="nav-step">Get started</span>
+    <div class="nav-dots">
+      <div class="nav-dot" id="d0"></div><div class="nav-dot" id="d1"></div><div class="nav-dot" id="d2"></div><div class="nav-dot" id="d3"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="stage">
+
+  <!-- INTRO -->
+  <div class="screen active" id="s-intro">
+    <div class="intro">
+      <div class="intro-tag">3 questions · 60 seconds</div>
+      <h1>What would you hand off <em>first?</em></h1>
+      <p class="intro-sub">Answer 3 quick questions and we'll show you exactly how Cruma would run the back-office work you didn't sign up for — in your voice, on lanes you grant.</p>
+      <button class="start-btn" onclick="go('q0')">Show me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <div class="start-meta"><span>No signup to start</span><span>See real features</span><span>First cohort: ~25 seats</span></div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="screen" id="s-q0">
+    <div class="q-eyebrow">Question 1 of 3</div>
+    <div class="q-text">What eats the most time you'd rather spend <em>building?</em></div>
+    <div class="opts">
+      <button class="opt" onclick="answer(0,'Follow-ups & chasing deals')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+        Follow-ups, stalled deals, the chase
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(0,'Customer & support replies')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+        Customer replies & support questions
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(0,'Invoices & finance admin')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+        Invoices, nudges, finance hygiene
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(0,'Scheduling & meeting prep')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        Booking calls & prepping for them
+        <span class="opt-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="screen" id="s-q1">
+    <div class="q-eyebrow">Question 2 of 3</div>
+    <div class="q-text">Where does your business's <em>context</em> live today?</div>
+    <div class="opts">
+      <button class="opt" onclick="answer(1,'In my head, mostly')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 2.4 1.2 4.5 3 5.7V17a2 2 0 002 2h4a2 2 0 002-2v-2.3c1.8-1.2 3-3.3 3-5.7a7 7 0 00-7-7z"/></svg></span>
+        Honestly? Mostly in my head
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(1,'Scattered across many tools')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        Scattered across 10-15 tools
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(1,'A CRM, kept up manually')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+        A CRM I update when I remember
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(1,'Docs and SOPs nobody re-reads')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></span>
+        Docs & SOPs nobody re-reads
+        <span class="opt-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="screen" id="s-q2">
+    <div class="q-eyebrow">Question 3 of 3</div>
+    <div class="q-text">How much would you let software <em>act on your behalf?</em></div>
+    <div class="opts">
+      <button class="opt" onclick="answer(2,'Nothing without my approval')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+        Nothing fires without my approval
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(2,'Small stuff only')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+        Small, low-stakes stuff only
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(2,'Routine work, if I can review')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        Routine work, as long as I can review
+        <span class="opt-arrow">→</span>
+      </button>
+      <button class="opt" onclick="answer(2,'A lot, with guardrails')">
+        <span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span>
+        A lot — with guardrails I set
+        <span class="opt-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FINAL: waitlist + book a call -->
+  <div class="screen" id="s-final">
+    <div class="final" id="final-form">
+      <div class="final-badge">First cohort · ~25 seats</div>
+      <h2>See how Cruma would <em>run this</em> for you.</h2>
+      <p class="final-sub">Based on what you told us, Cruma would start here — drafting in your voice, asking first, earning the easy calls over time. Claim a seat and a real person reads your request and writes back when it opens.</p>
+      <div class="summary-strip" id="summary-strip"></div>
+      <div class="wl-form">
+        <input type="text" id="wl-name" placeholder="First name" oninput="checkWL()"/>
+        <input type="email" id="wl-email" placeholder="Work email" oninput="checkWL()"/>
+        <input type="text" id="wl-company" placeholder="Company (optional)"/>
+        <button class="wl-submit" id="wl-btn" disabled onclick="submitWL()">Claim my seat</button>
+      </div>
+      <p class="wl-note">No spam, no marketing list. A real person picks for fit and sends one note when your seat opens.</p>
+      <div class="wl-divider">or talk to us first</div>
+      <a href="https://cal.com/cruma/cruma-demo" target="_blank" class="book-btn">Book a 20-min call <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></a>
+    </div>
+
+    <div class="wl-success" id="final-success">
+      <div class="wl-success-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>You're on the list.</h3>
+      <p>A real person will read your request, pick for fit, and write back when your seat opens. No automated drip — just one note.</p>
+      <a href="https://cal.com/cruma/cruma-demo" target="_blank" class="book-btn">Want to talk sooner? Book a call <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>© 2026 Cruma · <a href="https://www.cruma.ai">cruma.ai</a></span>
+  <span><a href="https://cal.com/cruma/cruma-demo">Book a demo</a></span>
+</footer>
+
+<script>
+const SHEETS_URL="YOUR_APPS_SCRIPT_URL_HERE";
+
+const screens=['intro','q0','q1','q2','final'];
+const stepLabels={intro:'Get started',q0:'Question 1',q1:'Question 2',q2:'Question 3',final:'Your result'};
+const dotMap={intro:-1,q0:0,q1:1,q2:2,final:3};
+let answersData=[],startTime=Date.now();
+
+function go(id){
+  screens.forEach(s=>document.getElementById('s-'+s).classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.getElementById('nav-step').textContent=stepLabels[id];
+  const di=dotMap[id];
+  [0,1,2,3].forEach(i=>document.getElementById('d'+i).classList.toggle('on',i<=di));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='final')buildSummary();
+}
+function answer(qIndex,label){
+  answersData[qIndex]=label;
+  const next=['q1','q2','final'][qIndex];
+  go(next);
+}
+function buildSummary(){
+  const handoff={
+    'Follow-ups & chasing deals':'chasing your stalled deals and sending follow-ups in your voice',
+    'Customer & support replies':'drafting your customer and support replies, grounded in your policies',
+    'Invoices & finance admin':'nudging overdue invoices and keeping your finance hygiene tight',
+    'Scheduling & meeting prep':'booking your calls and dropping a 30-second brief the morning of'
+  }[answersData[0]]||'running the back-office work you didn\'t sign up for';
+
+  const context={
+    'In my head, mostly':'pulling what lives in your head into one workspace brain',
+    'Scattered across many tools':'unifying the context scattered across your tools into one brain',
+    'A CRM, kept up manually':'keeping your CRM and context current without you maintaining it',
+    'Docs and SOPs nobody re-reads':'turning your SOPs and docs into context it actually acts on'
+  }[answersData[1]]||'building one workspace brain that knows your business';
+
+  const autonomy={
+    'Nothing without my approval':'Every move would ask first \u2014 nothing fires without your nod.',
+    'Small stuff only':'It would start with the small stuff and earn bigger lanes as trust builds.',
+    'Routine work, if I can review':'Routine work would run with the reasoning attached for you to review.',
+    'A lot, with guardrails':'It would run the lanes you grant on its own, bounded by guardrails you set.'
+  }[answersData[2]]||'It earns autonomy lane by lane, on your terms.';
+
+  const para=`Based on what you told us, Cruma would start by ${handoff}. It would do it by ${context} \u2014 so it knows your offer, voice, and history before it touches anything. ${autonomy} You'd wake to a recap, not a queue.`;
+
+  document.getElementById('summary-strip').innerHTML=`<div class="result-para">${para}</div>`;
+}
+function checkWL(){
+  const n=document.getElementById('wl-name').value.trim();
+  const e=document.getElementById('wl-email').value.trim();
+  document.getElementById('wl-btn').disabled=!(n&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+}
+function submitWL(){
+  const n=document.getElementById('wl-name').value.trim();
+  const e=document.getElementById('wl-email').value.trim();
+  const co=document.getElementById('wl-company').value.trim();
+  const b=document.getElementById('wl-btn');b.disabled=true;b.textContent='Claiming...';
+  if(SHEETS_URL!=="YOUR_APPS_SCRIPT_URL_HERE"){
+    fetch(SHEETS_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({timestamp:new Date().toISOString(),name:n,email:e,company:co,hand_off:answersData[0]||'',context:answersData[1]||'',autonomy:answersData[2]||'',time_secs:Math.round((Date.now()-startTime)/1000),source:'product-tour-waitlist'})});
+  }
+  setTimeout(()=>{
+    document.getElementById('final-form').style.display='none';
+    document.getElementById('final-success').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  },600);
+}
+</script>
+</body>
+</html>
